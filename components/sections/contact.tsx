@@ -32,7 +32,7 @@ export function Contact() {
                 <span className="inline-flex min-w-0 items-center gap-3"><Mail className="size-4 shrink-0" aria-hidden="true" /><span className="truncate">{siteConfig.email}</span></span>
                 <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
               </a>
-              <p className="border-t border-primary-foreground/20 pt-5 text-sm leading-relaxed text-primary-foreground/70">Your details and any uploaded file are stored privately and used only to respond to your request.</p>
+              <p className="border-t border-primary-foreground/20 pt-5 text-sm leading-relaxed text-primary-foreground/70">Your details and any uploaded file are emailed to us and used only to respond to your request.</p>
             </div>
           </aside>
         </div>

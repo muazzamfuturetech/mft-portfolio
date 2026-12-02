@@ -12,7 +12,7 @@ function escapeHtml(value: string) {
 }
 
 function fitVariable(value: string) {
-  const note = '\n\n(The full message is saved with the request.)'
+  const note = '\n\n(Message shortened.)'
   let text = value
   if (escapeHtml(text).length <= VARIABLE_LIMIT) return escapeHtml(text)
 
