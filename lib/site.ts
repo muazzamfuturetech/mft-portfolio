@@ -21,7 +21,7 @@ export const siteConfig = {
   url: resolveSiteUrl(),
   description:
     'Muazzam Future Tech designs, builds and scales SaaS platforms and autonomous AI agents for startups and enterprises — from first MVP to production-grade automation.',
-  email: 'hello@muazzamfuturetech.com',
+  email: 'info@muazzamfuturetech.com',
   meetingInbox: 'info@muazzamfuturetech.com',
   meetingFrom: 'Muazzam Future Tech <meetings@mail.muazzamfuturetech.com>',
   meetingTemplateId: '622ef582-e664-4b97-abfc-e0322e40153c',
