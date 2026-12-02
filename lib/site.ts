@@ -22,6 +22,9 @@ export const siteConfig = {
   description:
     'Muazzam Future Tech designs, builds and scales SaaS platforms and autonomous AI agents for startups and enterprises — from first MVP to production-grade automation.',
   email: 'hello@muazzamfuturetech.com',
+  meetingInbox: 'info@muazzamfuturetech.com',
+  meetingFrom: 'Muazzam Future Tech <meetings@mail.muazzamfuturetech.com>',
+  meetingTemplateId: '622ef582-e664-4b97-abfc-e0322e40153c',
   // Placeholder profiles until the real social URLs are available.
   sameAs: [
     'https://www.linkedin.com/company/PLACEHOLDER',
@@ -47,6 +50,6 @@ export const siteConfig = {
     { label: 'Agentic AI', href: '#agentic' },
     { label: 'Work', href: '#work' },
     { label: 'Process', href: '#process' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Book a meeting', href: '#contact' },
   ],
 }
