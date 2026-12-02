@@ -7,18 +7,21 @@ import { TiltCard } from '@/components/tilt-card'
 const projects = [
   {
     image: '/images/work-saas.png',
+    alt: 'Laptop on a desk showing the Insightly Analytics reports dashboard with revenue, users, and conversion charts',
     tag: 'SaaS Platform',
     title: 'Insightly Analytics',
     body: 'A multi-tenant analytics SaaS with real-time dashboards, role-based access and Stripe billing.',
   },
   {
     image: '/images/work-agent.png',
+    alt: 'Illustration of an AI agent network with a central AI node linked to workflow icons for AutoOps Agent Suite',
     tag: 'Agentic AI',
     title: 'AutoOps Agent Suite',
     body: 'Autonomous agents that triage support tickets and resolve 60% of requests without human input.',
   },
   {
     image: '/images/work-mobile.png',
+    alt: 'Two smartphones showing the PayFlow fintech app with account balance, spending charts, and transactions',
     tag: 'Mobile App',
     title: 'PayFlow Fintech',
     body: 'A secure cross-platform fintech app with AI-powered spending insights and instant transfers.',
@@ -44,7 +47,7 @@ export function Work() {
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image
                       src={p.image || '/placeholder.svg'}
-                      alt={`${p.title} project preview`}
+                      alt={p.alt}
                       fill
                       sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                       className="object-cover transition-transform duration-700 ease-out group-hover/card:scale-105"

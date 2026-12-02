@@ -29,10 +29,10 @@ export function Hero() {
             <Sparkles className="size-3.5 text-accent" aria-hidden="true" />
             SaaS & Agentic-as-a-Service Agency
           </span>
-          <h1 id="hero-title" className="text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
-            We build the software{' '}
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              that thinks ahead.
+          <h1 id="hero-title" className="text-4xl font-semibold leading-[1.08] tracking-tight md:text-5xl lg:text-6xl">
+            Muazzam Future Tech
+            <span className="mt-2 block bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+              SaaS and agentic AI software
             </span>
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">

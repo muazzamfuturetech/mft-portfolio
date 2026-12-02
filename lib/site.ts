@@ -1,10 +1,33 @@
+const CANONICAL_SITE_URL = 'https://www.muazzamfuturetech.com'
+
+function resolveSiteUrl() {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL
+  if (!configured) return CANONICAL_SITE_URL
+
+  try {
+    const url = new URL(configured)
+    if (url.hostname === 'muazzamfuturetech.com') {
+      url.hostname = 'www.muazzamfuturetech.com'
+    }
+    return url.origin
+  } catch {
+    return CANONICAL_SITE_URL
+  }
+}
+
 export const siteConfig = {
   name: 'Muazzam Future Tech',
   shortName: 'MFT',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://muazzamfuturetech.com',
+  url: resolveSiteUrl(),
   description:
-    'Muazzam Future Tech (MFT) is a software agency building SaaS products, AI agents and agentic-as-a-service solutions that help startups and enterprises automate, scale and ship faster.',
+    'Muazzam Future Tech designs, builds and scales SaaS platforms and autonomous AI agents for startups and enterprises — from first MVP to production-grade automation.',
   email: 'hello@muazzamfuturetech.com',
+  // Placeholder profiles until the real social URLs are available.
+  sameAs: [
+    'https://www.linkedin.com/company/PLACEHOLDER',
+    'https://x.com/PLACEHOLDER',
+    'https://github.com/PLACEHOLDER',
+  ],
   // Add or adjust SEO keywords here later
   keywords: [
     'Muazzam Future Tech',

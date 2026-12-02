@@ -10,7 +10,7 @@ const sora = Sora({ subsets: ['latin'], variable: '--font-sora', display: 'swap'
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} (MFT) | SaaS & Agentic AI Software Agency`,
+    default: `${siteConfig.name} | SaaS & Agentic AI Agency`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -23,18 +23,24 @@ export const metadata: Metadata = {
     type: 'website',
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} | SaaS & Agentic AI Solutions`,
+    title: `${siteConfig.name} | SaaS & Agentic AI Agency`,
     description: siteConfig.description,
     images: [{ url: '/images/mft-logo.png', width: 1536, height: 1024, alt: 'Muazzam Future Tech logo' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${siteConfig.name} | SaaS & Agentic AI Solutions`,
+    title: `${siteConfig.name} | SaaS & Agentic AI Agency`,
     description: siteConfig.description,
-    images: ['/images/mft-logo.png'],
+    images: [{ url: '/images/mft-logo.png', alt: 'Muazzam Future Tech logo' }],
   },
   robots: { index: true, follow: true },
-  icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
 }
 
 export const viewport: Viewport = {
@@ -52,6 +58,7 @@ const jsonLd = {
   logo: `${siteConfig.url}/images/mft-logo.png`,
   email: siteConfig.email,
   description: siteConfig.description,
+  sameAs: siteConfig.sameAs,
   knowsAbout: ['SaaS Development', 'Agentic AI', 'AI Agents', 'Custom Software', 'Cloud Engineering'],
 }
 
