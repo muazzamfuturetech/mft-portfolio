@@ -1,4 +1,4 @@
-const CANONICAL_SITE_URL = 'https://www.muazzamfuturetech.com'
+const CANONICAL_SITE_URL = 'https://muazzamfuturetech.com'
 
 function resolveSiteUrl() {
   const configured = process.env.NEXT_PUBLIC_SITE_URL
@@ -6,8 +6,8 @@ function resolveSiteUrl() {
 
   try {
     const url = new URL(configured)
-    if (url.hostname === 'muazzamfuturetech.com') {
-      url.hostname = 'www.muazzamfuturetech.com'
+    if (url.hostname === 'www.muazzamfuturetech.com') {
+      url.hostname = 'muazzamfuturetech.com'
     }
     return url.origin
   } catch {
