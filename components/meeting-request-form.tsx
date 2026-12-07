@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useRef, useState, type FormEvent } from 'react'
 import { CalendarDays, CheckCircle2, Clock3, LoaderCircle, Paperclip, Send } from 'lucide-react'
 
@@ -77,8 +78,11 @@ export function MeetingRequestForm() {
         </p>
       )}
 
-      <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
-        <p className="flex items-center gap-2 text-xs text-muted-foreground"><Clock3 className="size-4" aria-hidden="true" />We’ll get back to you by email.</p>
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        Sending this form lets us use your email, message and any file to reply. Read the <Link href="/privacy" className="font-medium text-primary hover:underline">Privacy Policy</Link> and <Link href="/terms" className="font-medium text-primary hover:underline">Terms</Link>.
+      </p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="flex items-center gap-2 text-xs text-muted-foreground"><Clock3 className="size-4" aria-hidden="true" />We’ll reply by email.</p>
         <button type="submit" disabled={pending} className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60">
           {pending ? <><LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> Sending request</> : <>Request a meeting <Send className="size-4" aria-hidden="true" /></>}
         </button>

@@ -2,7 +2,8 @@ import { ArrowUpRight, Mail, MessageCircle } from 'lucide-react'
 import { siteConfig } from '@/lib/site'
 import { MeetingRequestForm } from '@/components/meeting-request-form'
 
-export function Contact() {
+export function Contact({ titleAs = 'h2' }: { titleAs?: 'h1' | 'h2' }) {
+  const Title = titleAs
   return (
     <section id="contact" className="bg-secondary/45 py-20 md:py-28" aria-labelledby="contact-title">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
@@ -10,7 +11,7 @@ export function Contact() {
           <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-background px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
             <MessageCircle className="size-4" aria-hidden="true" /> Let’s talk
           </span>
-          <h2 id="contact-title" className="text-3xl font-semibold tracking-tight md:text-5xl">Book a meeting</h2>
+          <Title id="contact-title" className="text-3xl font-semibold tracking-tight md:text-5xl">Book a meeting</Title>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
             Choose a date that suits you and tell us what’s on your mind. We’ll follow up by email to arrange the meeting.
           </p>
@@ -32,7 +33,7 @@ export function Contact() {
                 <span className="inline-flex min-w-0 items-center gap-3"><Mail className="size-4 shrink-0" aria-hidden="true" /><span className="truncate">{siteConfig.email}</span></span>
                 <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
               </a>
-              <p className="border-t border-primary-foreground/20 pt-5 text-sm leading-relaxed text-primary-foreground/70">Your details and any uploaded file are emailed to us and used only to respond to your request.</p>
+              <p className="border-t border-primary-foreground/20 pt-5 text-sm leading-relaxed text-primary-foreground/70">Your details and any uploaded file are emailed to us and used only to respond to your request. See the <a href="/privacy" className="underline">Privacy Policy</a>.</p>
             </div>
           </aside>
         </div>

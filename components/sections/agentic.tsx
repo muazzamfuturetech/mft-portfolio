@@ -1,4 +1,5 @@
-import { Check } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowUpRight, Check } from 'lucide-react'
 import { ScrollReveal } from '@/components/scroll-reveal'
 import { TiltCard } from '@/components/tilt-card'
 
@@ -39,6 +40,9 @@ export function Agentic() {
               </li>
             ))}
           </ul>
+          <Link href="/services/agentic-ai" className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline">
+            Agentic AI for support and operations <ArrowUpRight className="size-4" aria-hidden="true" />
+          </Link>
         </div>
 
         <ol className="relative flex flex-col gap-4" aria-label="Example agent workflow">
