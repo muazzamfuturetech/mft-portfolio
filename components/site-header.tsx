@@ -13,37 +13,33 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:h-20 md:px-6">
-        <Link
-          href="/"
-          aria-label="Muazzam Future Tech home"
-          className="relative block h-11 w-[128px] overflow-hidden md:h-12 md:w-[140px]"
-        >
+        <Link href="/" aria-label="Muazzam Future Tech home" className="block">
           <Image
-            src="/images/mft-logo.png"
-            alt="Muazzam Future Tech logo"
-            width={1536}
-            height={1024}
+            src="/images/mft-logo.webp"
+            alt="Muazzam Future Tech"
+            width={960}
+            height={330}
             priority
-            className="absolute left-[-4.5%] top-[-70%] h-auto w-[106%] max-w-none brightness-[1.08] contrast-[1.15] mix-blend-multiply"
+            className="h-11 w-auto md:h-12"
           />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
-          {siteConfig.nav.map((item) => (
-            <a
+          {siteConfig.nav.filter((item) => item.href !== '/contact').map((item) => (
+            <Link
               key={item.href}
               href={item.href}
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="hidden md:block">
-          <a href="#contact" className={buttonVariants({ size: 'lg', className: 'h-10 px-4' })}>
+          <Link href="/contact" className={buttonVariants({ size: 'lg', className: 'h-10 px-4' })}>
             Start a project
-          </a>
+          </Link>
         </div>
 
         <button
@@ -63,13 +59,13 @@ export function SiteHeader() {
           <ul className="flex flex-col gap-1">
             {siteConfig.nav.map((item) => (
               <li key={item.href}>
-                <a
+                <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
                   className="block rounded-md px-3 py-2 text-base font-medium hover:bg-secondary"
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

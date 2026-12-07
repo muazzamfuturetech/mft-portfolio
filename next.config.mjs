@@ -1,10 +1,24 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  trailingSlash: false,
+  experimental: {
+    globalNotFound: true,
+  },
   typescript: {
     ignoreBuildErrors: true,
   },
   images: {
     unoptimized: true,
+  },
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.muazzamfuturetech.com' }],
+        destination: 'https://muazzamfuturetech.com/:path*',
+        permanent: true,
+      },
+    ]
   },
   async headers() {
     return [

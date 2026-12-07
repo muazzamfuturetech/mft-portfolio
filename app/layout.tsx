@@ -10,7 +10,7 @@ const sora = Sora({ subsets: ['latin'], variable: '--font-sora', display: 'swap'
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | SaaS & Agentic AI Agency`,
+    default: siteConfig.name,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -18,22 +18,19 @@ export const metadata: Metadata = {
   applicationName: siteConfig.name,
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
-  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
-    url: siteConfig.url,
     siteName: siteConfig.name,
     title: `${siteConfig.name} | SaaS & Agentic AI Agency`,
     description: siteConfig.description,
-    images: [{ url: '/images/mft-logo.png', width: 1536, height: 1024, alt: 'Muazzam Future Tech logo' }],
+    images: [{ url: '/images/og-image.jpg', width: 1200, height: 630, alt: 'Muazzam Future Tech, SaaS and agentic AI' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${siteConfig.name} | SaaS & Agentic AI Agency`,
     description: siteConfig.description,
-    images: [{ url: '/images/mft-logo.png', alt: 'Muazzam Future Tech logo' }],
+    images: ['/images/og-image.jpg'],
   },
-  robots: { index: true, follow: true },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '48x48' },
@@ -49,17 +46,34 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
-const jsonLd = {
+const jsonLd: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: siteConfig.name,
   alternateName: siteConfig.shortName,
   url: siteConfig.url,
-  logo: `${siteConfig.url}/images/mft-logo.png`,
+  logo: `${siteConfig.url}/images/mft-logo.webp`,
+  image: `${siteConfig.url}/images/og-image.jpg`,
   email: siteConfig.email,
   description: siteConfig.description,
-  sameAs: siteConfig.sameAs,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '6 Firth Park Crescent',
+    addressLocality: 'Sheffield',
+    postalCode: 'S5 6HE',
+    addressCountry: 'GB',
+  },
+  parentOrganization: {
+    '@type': 'NGO',
+    name: siteConfig.charity.legalName,
+    alternateName: siteConfig.charity.workingName,
+    identifier: siteConfig.charity.number,
+  },
   knowsAbout: ['SaaS Development', 'Agentic AI', 'AI Agents', 'Custom Software', 'Cloud Engineering'],
+}
+
+if (siteConfig.social.length > 0) {
+  jsonLd.sameAs = siteConfig.social.map((profile) => profile.href)
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

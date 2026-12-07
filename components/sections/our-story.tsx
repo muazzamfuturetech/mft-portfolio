@@ -24,14 +24,22 @@ export function OurStory() {
           <p className="max-w-2xl leading-relaxed text-muted-foreground">
             We believe useful technology should do more than look impressive. It should make meaningful work easier, open up opportunity and help organisations build a better future for the people they serve.
           </p>
-          <Link
-            href="https://muazzamfoundation.com/about-us"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex h-11 items-center gap-2 rounded-lg border border-primary/25 bg-background px-4 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          >
-            Explore Muazzam Foundation <ArrowUpRight className="size-4" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/about"
+              className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
+              Read our story <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="https://muazzamfoundation.com/about-us"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-11 items-center gap-2 rounded-lg border border-primary/25 bg-background px-4 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
+              Muazzam Foundation <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
         <div className="relative rounded-3xl border border-border bg-background p-6 shadow-sm md:p-8">
