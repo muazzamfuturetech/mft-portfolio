@@ -26,6 +26,23 @@ export type Concept = {
   wouldInclude: string[]
 }
 
+export type Project = {
+  slug: string
+  title: string
+  tag: string
+  image: string
+  imageWidth: number
+  imageHeight: number
+  alt: string
+  summary: string
+  description: string
+  imageCaption: string
+  overview: string
+  does: string[]
+  stack: string[]
+  liveUrl: string
+}
+
 export const services: Service[] = [
   {
     slug: 'mvp-to-saas',
@@ -207,6 +224,40 @@ export const services: Service[] = [
   },
 ]
 
+export const projects: Project[] = [
+  {
+    slug: 'smart-student-performance',
+    title: 'Smart Student Performance System',
+    tag: 'Final year project · Education',
+    image: '/images/work-smart-student.webp',
+    imageWidth: 941,
+    imageHeight: 625,
+    alt: 'Administrator dashboard of the Smart Student Performance System, with student, risk, prediction and grade summaries, plus shortcuts to add a student, enter marks, record attendance and run predictions.',
+    summary:
+      'A web system for teachers and administrators to keep student records, attendance and marks in one place, with a running letter grade and an early risk flag.',
+    description:
+      'Smart Student Performance System keeps student records, attendance and marks together, calculates a letter grade from quizzes, assignments, midterm and final, and uses a Random Forest model to flag each student as low, medium or high risk before the final paper.',
+    imageCaption:
+      'Administrator dashboard from the project. The counts on screen are that environment’s own figures.',
+    overview:
+      'Teachers and administrators use one system for student records, attendance and marks. A running letter grade is calculated from quizzes (15%), assignments (15%), the midterm (30%) and the final (40%). A Random Forest model then estimates the final result from the work already done and flags each student as low, medium or high risk before the final paper.',
+    does: [
+      'Student records, daily attendance and marks for quizzes, assignments, the midterm and the final',
+      'A letter grade that follows those four weights: 15%, 15%, 30% and 40%',
+      'A Random Forest estimate of the final result from work already completed',
+      'A low, medium or high risk flag for each student before the final paper',
+      'Dashboard, grades, analytics and reports, with model training and cohort predictions',
+    ],
+    stack: [
+      'Next.js for the web application',
+      'NestJS for the API',
+      'MySQL for the records',
+      'Python Flask service for the Random Forest model',
+    ],
+    liveUrl: 'https://smart-std.netlify.app/',
+  },
+]
+
 export const concepts: Concept[] = [
   {
     slug: 'analytics-workspace',
@@ -288,4 +339,8 @@ export function getService(slug: string) {
 
 export function getConcept(slug: string) {
   return concepts.find((concept) => concept.slug === slug)
+}
+
+export function getProject(slug: string) {
+  return projects.find((project) => project.slug === slug)
 }

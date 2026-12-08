@@ -67,7 +67,7 @@ export default function AboutPage() {
         <h2 className="mt-14 text-3xl font-semibold">Client stories and the team</h2>
         <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">
           <p>
-            Named clients, logos, testimonials and result figures will appear here only with permission. Until then, the work section shows concept studies, labelled as concepts, so the site does not borrow another company’s product or invent a track record.
+            Named clients, logos, testimonials and result figures appear here only with permission. The work section includes Smart Student Performance System, a CS619 final year project, and concept studies that stay labelled as concepts.
           </p>
           <p>
             Team profiles are not listed yet. They will be added when the people doing the work are ready to be named, with a real photo and a real role. A stock portrait would not make the studio more trustworthy.

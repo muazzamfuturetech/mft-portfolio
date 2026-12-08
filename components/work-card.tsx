@@ -1,11 +1,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import type { Concept } from '@/lib/content'
+import type { Concept, Project } from '@/lib/content'
 import { ScrollReveal } from '@/components/scroll-reveal'
 import { TiltCard } from '@/components/tilt-card'
 
-export function WorkCard({ concept, index = 0 }: { concept: Concept; index?: number }) {
+export function WorkCard({ concept, index = 0 }: { concept: Concept | Project; index?: number }) {
   return (
     <ScrollReveal delay={index * 110}>
       <TiltCard className="rounded-2xl" maxTilt={6}>
